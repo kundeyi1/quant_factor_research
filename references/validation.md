@@ -1,10 +1,16 @@
-# Quant Factor Framework Validation
+# Validation Guide
 
-Use these commands from the Quant repository root unless a command explicitly passes `--repo`. The installed skill path is normally `$HOME/.codex/skills/quant-factor-research`.
+Use these commands from the Quant repository root unless a command explicitly passes `--repo`.
+
+The installed skill path is normally:
+
+```text
+$HOME/.codex/skills/quant-factor-research
+```
 
 ## Environment Setup
 
-Create or update the preferred Conda environment:
+Create the preferred Conda environment:
 
 ```bash
 conda env create -f environment.yml
@@ -35,7 +41,7 @@ PY
 
 If imports fail, fix dependencies or active code before diagnosing real data.
 
-## Synthetic Smoke Test
+## Framework Smoke Test
 
 Run the bundled smoke test. It does not require copied market data.
 
@@ -82,9 +88,27 @@ PY
 
 When these checks fail, report the missing resolved path. Do not treat missing large local data as a framework bug.
 
+## Minimal Real-Data Layering Probe
+
+Only run this after confirming `QUANT_DATA_ROOT` points to a populated data folder.
+
+```bash
+conda run -n quant python - <<'PY'
+from core.config import DAILY_QFQ_ROOT
+from core.data.DataManager import DataProvider
+
+provider = DataProvider()
+print("base_path=", provider.base_path)
+print("daily_qfq=", DAILY_QFQ_ROOT, "exists=", DAILY_QFQ_ROOT.exists())
+PY
+```
+
+If a project-specific script is named by the user, inspect its current data-loading path and reuse `DataProvider` / `FactorTester` rather than adding a separate test harness.
+
 ## Acceptance Criteria
 
 - `quick_validate.py` passes for the skill folder.
 - The synthetic smoke script exits 0 without real market data.
-- The validation notes state that real historical backtests require populated market data under `QUANT_DATA_ROOT`.
-- Any real-data failure clearly identifies the missing path or unavailable external dependency.
+- The skill can explain the factor workflow from data loading to NAV/performance output.
+- Real historical backtests are only called reproducible when required data exists under `QUANT_DATA_ROOT`.
+- Any real-data failure clearly identifies the missing path, malformed file, or unavailable external dependency.
