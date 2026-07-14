@@ -1,82 +1,49 @@
-# Quant Factor Research Skill
+# Quant Factor Research Skills
 
-This repository contains a Codex skill for reproducing the user's Quant factor-research workflow on another computer.
+This repository is a methodology-first Codex plugin for cross-sectional factor research. It teaches an agent how to adapt a sound research process to the data, libraries, and project structure already available on the target machine.
 
-The goal is narrow and practical: help an agent understand the current factor analysis process from data root setup through factor construction, factor testing, NAV visualization, and performance statistics. It is not a general Quant repository manual.
+It is deliberately not a second Quant framework. The bundle contains no market data, Python research runtime, fixed directory layout, or executable backtest pipeline.
 
-## What It Reproduces
+## Skill map
 
-The skill focuses on this workflow:
+| Skill | Responsibility |
+|---|---|
+| `quant-factor-research` | Route and coordinate work that spans multiple research stages |
+| `quant-data-acquisition` | Define sources, universe, adjustment, provenance, and raw-data contracts |
+| `quant-data-cleaning` | Normalize OHLCV, audit data loss, and prepare research matrices |
+| `quant-factor-testing` | Construct point-in-time factors and evaluate them with layered portfolios and Rank IC |
+| `quant-nav-analysis` | Convert return series into NAV, risk statistics, and drawdown visualizations |
 
-1. Configure the Python environment from `environment.yml`.
-2. Point `QUANT_DATA_ROOT` at the local market-data folder.
-3. Load and clean local data through `core.config` and `core.data`.
-4. Build dense or sparse factor matrices from reusable factor code.
-5. Run factor tests through `FactorTester` or `SparseSignalTester`.
-6. Produce NAV, plots, IC metrics, and performance statistics.
-7. Separate framework failures from missing local data.
+Use only the stage that the task needs. Invoke `quant-factor-research` when the request crosses two or more stages or when the failed stage is unclear.
 
-Out of scope by default: dashboards, AI Factor Lab, pick tracker, and unrelated strategy applications.
+## Install and discover
 
-## Installation
+Install the repository as one Codex plugin. The manifest at `.codex-plugin/plugin.json` exposes every directory under `skills/`; the repository root is not itself a Skill.
 
-Clone this repository and install it as a Codex skill:
+For local Skill-only development, link each individual `skills/<name>` directory into the Codex user Skill directory supported by the local installation. Do not link the repository root as `quant-factor-research`, because doing so hides the other four Skills.
 
-```bash
-git clone https://github.com/kundeyi1/quant_factor_research.git ~/Dev/quant-factor-research
-ln -s ~/Dev/quant-factor-research ~/.codex/skills/quant-factor-research
-```
+## Validate the bundle
 
-If the skill already exists, replace the old symlink:
+Run the dependency-free structural validator from any Python 3 environment:
 
 ```bash
-rm ~/.codex/skills/quant-factor-research
-ln -s ~/Dev/quant-factor-research ~/.codex/skills/quant-factor-research
+python3 scripts/validate_bundle.py
 ```
 
-## Validate the Skill
+The validator checks the plugin manifest, the exact Skill set, frontmatter, UI metadata, relative references, and the absence of an embedded research runtime or an external Quant checkout dependency.
 
-From any shell with the Quant Conda environment available:
+This proves that the teaching bundle is internally complete and discoverable. It cannot prove that arbitrary market-data providers are reachable or that code generated later for an unknown target repository will run unchanged.
 
-```bash
-conda run -n quant python ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py ~/Dev/quant-factor-research
-```
+## Research contract
 
-Validate the factor framework on synthetic data:
+The Skills preserve the following non-negotiable semantics:
 
-```bash
-conda run -n quant python ~/.codex/skills/quant-factor-research/scripts/quant_factor_smoke.py --repo /path/to/Quant
-```
+- Treat source choice, adjustment, historical universe membership, and provenance as research inputs.
+- Keep missing observations missing until their economic meaning is known.
+- Make factor availability and execution timing explicit to prevent lookahead.
+- Evaluate forward returns with a declared horizon and execution lag.
+- Use Spearman Rank IC and quantile monotonicity as diagnostics, not only headline return.
+- Annualize with the actual return frequency and include the initial NAV baseline in drawdown.
+- Distinguish a factor diagnostic from a production execution backtest.
 
-Passing the smoke test proves that core imports, technical factor construction, dense factor testing, and NAV performance calculation work without real market data.
-
-## Repository Layout
-
-```text
-SKILL.md
-agents/openai.yaml
-references/
-  reproducible-workflow.md
-  data-contract.md
-  module-map.md
-  validation.md
-scripts/
-  quant_factor_smoke.py
-```
-
-## Update Workflow
-
-After editing:
-
-```bash
-conda run -n quant python ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py ~/Dev/quant-factor-research
-conda run -n quant python ~/Dev/quant-factor-research/scripts/quant_factor_smoke.py --repo /Users/chenpengyu/Dev/Quant
-git status
-git add .
-git commit -m "Refine Quant factor research skill"
-GIT_SSH_COMMAND='ssh -i ~/.ssh/id_ed25519_github_quant_factor_research -o IdentitiesOnly=yes' git push
-```
-
-## Important Boundary
-
-This skill does not package market data. A machine can pass the synthetic smoke test and still fail real historical backtests if `QUANT_DATA_ROOT` is missing daily prices, technical factor files, or historical index constituent files.
+Detailed implementation remains the responsibility of the target project. The agent should reuse that project's existing data access, shared utilities, backtest engine, and plotting conventions whenever they are suitable.

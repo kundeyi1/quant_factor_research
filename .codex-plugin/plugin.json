@@ -1,0 +1,22 @@
+{
+  "name": "quant-factor-research",
+  "version": "0.3.0",
+  "description": "Methodology-first Codex skills for reliable cross-sectional factor research.",
+  "author": {
+    "name": "kundeyi1"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Quant Factor Research",
+    "shortDescription": "Guide robust factor research without a bundled framework.",
+    "longDescription": "Choose and clean data, construct point-in-time factors, run layered diagnostics, and analyze NAV inside the target project's own architecture.",
+    "developerName": "kundeyi1",
+    "category": "Engineering",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "defaultPrompt": [
+      "Design a point-in-time factor research workflow for my project.",
+      "Review my factor layering method for lookahead and timing errors.",
+      "Diagnose which stage of my factor research process is failing."
+    ]
+  }
+}

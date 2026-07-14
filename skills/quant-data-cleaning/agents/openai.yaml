@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quant Data Cleaning"
+  short_description: "Normalize and audit factor research data"
+  default_prompt: "Use $quant-data-cleaning to normalize my market data, preserve missingness, and produce an auditable research matrix."

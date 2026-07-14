@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quant Factor Testing"
+  short_description: "Build and test point-in-time factors"
+  default_prompt: "Use $quant-factor-testing to construct and evaluate my factor without lookahead or timing ambiguity."

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Quant Factor Research"
-  short_description: "Validate Quant factor research workflows"
-  default_prompt: "Use $quant-factor-research to validate the Quant factor framework on this computer."

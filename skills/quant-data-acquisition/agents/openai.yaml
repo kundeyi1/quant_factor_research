@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quant Data Acquisition"
+  short_description: "Design auditable market-data acquisition"
+  default_prompt: "Use $quant-data-acquisition to define the source, universe, provenance, and raw-data contract for my factor study."

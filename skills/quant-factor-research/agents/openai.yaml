@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quant Factor Research"
+  short_description: "Coordinate a robust factor research study"
+  default_prompt: "Use $quant-factor-research to design and coordinate the necessary stages of my factor research task."

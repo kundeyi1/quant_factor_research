@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quant NAV Analysis"
+  short_description: "Analyze NAV, risk, and drawdown correctly"
+  default_prompt: "Use $quant-nav-analysis to audit my return series, performance metrics, and NAV visualization."
